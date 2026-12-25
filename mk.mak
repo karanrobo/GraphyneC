@@ -8,10 +8,12 @@ LIBS = -L"$(RAYLIB_DIR)/lib" -lraylib -lopengl32 -lgdi32 -lwinmm
 TARGET = graphyne.exe
 SRCS = Graph/Graph.c Rendering/Rendering.c Graphyne.c
 
+.PHONY: all clean
+
 all: $(TARGET)
 
 $(TARGET): $(SRCS)
-    $(CC) $(CFLAGS) $(SRCS) -o $(TARGET) $(INCLUDES) $(LIBS)
+	$(CC) $(CFLAGS) $(SRCS) -o $(TARGET) $(INCLUDES) $(LIBS)
 
 clean:
-    rm -rf $(TARGET)
+	del /Q $(TARGET)
